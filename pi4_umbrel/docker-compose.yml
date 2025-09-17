@@ -1,0 +1,31 @@
+version: "3.8"
+services:
+  cam_a:
+    build: .
+    restart: unless-stopped
+    environment:
+      SERVER_URL: ${SERVER_URL}
+      INGEST_TOKEN: ${INGEST_TOKEN}
+      DEVICE_ID: ${CAM_A_ID}
+      VIDEO_DEV: ${CAM_A_DEV}
+      WIDTH: ${CAM_A_WIDTH}
+      HEIGHT: ${CAM_A_HEIGHT}
+      FPS: ${CAM_A_FPS}
+      JPEG_QUALITY: ${CAM_A_QUALITY}
+    devices:
+      - "${CAM_A_DEV}:${CAM_A_DEV}"
+
+  cam_b:
+    build: .
+    restart: unless-stopped
+    environment:
+      SERVER_URL: ${SERVER_URL}
+      INGEST_TOKEN: ${INGEST_TOKEN}
+      DEVICE_ID: ${CAM_B_ID}
+      VIDEO_DEV: ${CAM_B_DEV}
+      WIDTH: ${CAM_B_WIDTH}
+      HEIGHT: ${CAM_B_HEIGHT}
+      FPS: ${CAM_B_FPS}
+      JPEG_QUALITY: ${CAM_B_QUALITY}
+    devices:
+      - "${CAM_B_DEV}:${CAM_B_DEV}"

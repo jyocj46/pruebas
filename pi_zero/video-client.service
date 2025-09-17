@@ -1,0 +1,20 @@
+[Unit]
+Description=Video Ingest Client (fswebcam)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Environment=SERVER_URL=http://IP_DEL_SERVIDOR:8000
+Environment=INGEST_TOKEN=supersecreto
+Environment=DEVICE_ID=camZero
+Environment=WIDTH=640
+Environment=HEIGHT=480
+Environment=FPS=5
+Environment=JPEG_QUALITY=70
+ExecStart=/usr/bin/python3 /home/pi/client_pi_fswebcam.py
+Restart=always
+User=pi
+WorkingDirectory=/home/pi
+
+[Install]
+WantedBy=multi-user.target
